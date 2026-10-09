@@ -1,41 +1,71 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Case Buddy
 
-## Getting Started
+AI-powered consulting and finance case preparation. Two modes:
 
-First, run the development server:
+- *Learn:* browse a structured case repository (no AI needed).
+- *Practice:* run a case with an AI interviewer, then get an evaluation.
 
-```bash
+> Status: Step 1 (project foundation). No database, AI or login yet.
+
+## Tech stack
+
+Next.js (App Router) · TypeScript · Tailwind CSS · later: Supabase, Gemini, Vercel
+
+## Prerequisites
+
+- Node.js LTS (20.9 or newer)
+- Git
+
+## Run it locally
+
+bash
+git clone https://github.com/2007deeshagupta-crypto/case-prep-buddy.git
+cd case-prep-buddy
+npm install
+copy .env.example .env.local
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
-```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+Open http://localhost:3000. (If port 3000 is busy, Next.js prints the address it chose instead.)
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## Useful commands
 
-## Learn More
+| Command | What it does |
+| --- | --- |
+| npm run dev | Start the app locally |
+| npm run build | Make a production build |
+| npm run lint | Check code style |
 
-To learn more about Next.js, take a look at the following resources:
+## Folder guide
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+src/app/          Pages and API routes
+src/components/   Screens' building blocks (ui, learn, practice)
+src/lib/          Non-screen logic (supabase, ai, engine, evaluation, cases)
+src/types/        Shared TypeScript types
+prompts/          AI prompt templates, kept separate from code and case data
+supabase/         Database migrations and seed data
+docs/             Notes and architecture
 
-## Deploy on Vercel
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+### Rules to keep as the project grows
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+- Screens (components/) never import AI code from lib/ai.
+- Secrets live only in .env.local. Never commit it. Never put secrets in variables starting with NEXT_PUBLIC_.
+
+## Teamwork rules
+
+- Never work directly on main.
+- One small change per branch. Branch names: feat/..., fix/..., chore/..., docs/...
+- Every change goes through a pull request, and the other person reviews and merges it.
+- Before starting new work:
+bash
+  git checkout main
+  git pull
+  git checkout -b feat/my-change
 
 
 ## Contributors
+
 - Barkha
 - Deesha Gupta
