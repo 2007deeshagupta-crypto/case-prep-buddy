@@ -15,3 +15,4 @@ export async function GET() {
 
   return NextResponse.json({ count: data.length, cases: data });
 }
+export const dynamic = "force-dynamic";
