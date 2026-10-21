@@ -1,40 +1,36 @@
-import { Suspense } from "react";
-import CaseCard from "@/components/learn/CaseCard";
-import Filters from "@/components/learn/Filters";
-import { getFilterOptions, getPublishedCases } from "@/lib/cases/queries";
+import Link from "next/link";
 
-type SearchParams = Promise<{ difficulty?: string; caseType?: string; industry?: string }>;
-
-async function LearnContent({ searchParams }: { searchParams: SearchParams }) {
-  const filters = await searchParams;
-  const [cases, options] = await Promise.all([getPublishedCases(filters), getFilterOptions()]);
-
+export default function Home() {
   return (
-    <>
-      <Filters caseTypes={options.caseTypes} industries={options.industries} selected={filters} />
+    <main className="mx-auto flex min-h-screen max-w-3xl flex-col items-center justify-center px-6 py-12 text-center">
+      <h1 className="text-4xl font-bold tracking-tight sm:text-5xl">Case Buddy</h1>
+      <p className="mt-4 text-lg text-gray-600">
+        Prepare for consulting and finance case interviews. Study structured cases on your own, or
+        practise live with an AI case interviewer.
+      </p>
 
-      {cases.length === 0 ? (
-        <p className="mt-8 text-gray-500">No cases match these filters.</p>
-      ) : (
-        <div className="mt-8 grid gap-4">
-          {cases.map((item) => (
-            <CaseCard key={item.slug} item={item} />
-          ))}
-        </div>
-      )}
-    </>
-  );
-}
+      <div className="mt-10 grid w-full gap-4 sm:grid-cols-2">
+        <Link
+          href="/learn"
+          className="rounded-xl border border-gray-200 p-6 text-left transition hover:border-gray-400"
+        >
+          <h2 className="text-xl font-semibold">Learn</h2>
+          <p className="mt-2 text-sm text-gray-600">
+            Browse frameworks, case types, terminology and worked cases. No AI needed.
+          </p>
+          <span className="mt-4 inline-block text-sm font-medium">Browse cases &rarr;</span>
+        </Link>
 
-export default function LearnPage({ searchParams }: { searchParams: SearchParams }) {
-  return (
-    <main className="mx-auto max-w-3xl px-6 py-12">
-      <h1 className="text-3xl font-bold tracking-tight">Learn</h1>
-      <p className="mt-2 text-gray-600">Browse and study cases on your own. No AI needed.</p>
-
-      <Suspense fallback={<p className="mt-8 text-gray-500">Loading cases...</p>}>
-        <LearnContent searchParams={searchParams} />
-      </Suspense>
+        <section className="rounded-xl border border-gray-200 p-6 text-left">
+          <h2 className="text-xl font-semibold">Practice</h2>
+          <p className="mt-2 text-sm text-gray-600">
+            Run a case with an AI interviewer, then get scored feedback.
+          </p>
+          <span className="mt-4 inline-block rounded-full bg-gray-100 px-3 py-1 text-xs font-medium text-gray-700">
+            Coming soon
+          </span>
+        </section>
+      </div>
     </main>
   );
 }
