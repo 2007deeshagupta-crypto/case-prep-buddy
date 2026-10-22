@@ -5,7 +5,7 @@ AI-powered consulting and finance case preparation. Two modes:
 - *Learn:* browse a structured case repository (no AI needed).
 - *Practice:* run a case with an AI interviewer, then get an evaluation.
 
-> Status: Step 1 (project foundation). No database, AI or login yet.
+   > Status: Steps 1 to 3 done (foundation, database, Learn section). Next: login.
 
 ## Tech stack
 
