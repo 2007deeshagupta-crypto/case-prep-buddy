@@ -1,5 +1,15 @@
-   import { createSupabaseClient } from "@/lib/supabase/server";
-export type CaseFilters = {
+import { createSupabaseClient } from "@/lib/supabase/server";
+
+export type CaseListItem = {
+  slug: string;
+  title: string;
+  summary: string | null;
+  difficulty: "easy" | "medium" | "hard";
+  domain: "consulting" | "finance";
+  industry: { name: string } | null;
+  case_type: { name: string } | null;
+};
+   export type CaseFilters = {
   difficulty?: string;
   caseType?: string;
   industry?: string;
